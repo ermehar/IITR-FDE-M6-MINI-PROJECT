@@ -1,0 +1,5 @@
+model,split,accuracy,macro_f1
+balanced,grouped,0.8313,0.7413
+balanced,stratified,0.838,0.7517
+baseline,grouped,0.8605,0.702
+baseline,stratified,0.8608,0.6933

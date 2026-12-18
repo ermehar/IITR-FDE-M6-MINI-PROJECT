@@ -1,0 +1,66 @@
+
+================ PAIR: Credit reporting <-> Debt collection  (235 misroutes) ================
+
+[id 7595099] TRUE: Debt collection | PREDICTED: Credit reporting | product: Debt collection
+On XX/XX/ I asked the company to send me proof of the wet signature for the alleged contract for the creditor. On XXXX  they sent nothing more than a billing statement from the original creditor. This is violation of my privacy and consumer rights 15 US Code 1681s-2 responsibilities of furnishers of information to consumer reporting agencies. This information is inaccurate and has caused pain and suffering as well as time wasted. The IRS clearly defines a charge off as gross or ordinary income. Income does not get reported on the consumer report which in fact makes your reporting of this account inaccurate.
+
+[id 8178597] TRUE: Credit reporting | PREDICTED: Debt collection | product: Credit reporting or other personal consumer reports
+Hello, my name is XXXX. I received a phone call from a debt collector a few weeks about attempting to close an account for non payment. They were really rude and disgusting and threatening me. I informed them I had no clue what they were talking about, as I did not open any accounts with them. After this phone call. I found out that there are more accounts and that I am a victim of Identity theft. I couldn't believe that someone would do this to me. I am a XXXX XXXX, XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX  and to find out I have this now on my list is really XXXX breaking. I contacted the company about thes
+
+[id 7637140] TRUE: Credit reporting | PREDICTED: Debt collection | product: Credit reporting or other personal consumer reports
+I do not recall applying for a XXXX XXXX XXXX and I never received the funds. I received an email that I was approved, and the funds were being sent to a XXXX bank account. I attempted to contact the company and did not receive a response. The account has been sent to XXXX XXXX XXXX XXXX account # XXXX and is being negatively reported on my credit report. The original creditor and information are listed below. 
+
+Customer ID # : XXXX Principal Amount : {$1200.00} XXXX  Date : XX/XX/2020 2020
+
+[id 7641060] TRUE: Credit reporting | PREDICTED: Debt collection | product: Credit reporting or other personal consumer reports
+XXXX XXXX  reporting fraudulent activity on my account. I never had XXXX XXXX. I was a victim of identity theft and they are constantly reporting fraudulent activity. I asked for proof and they have yet to respond.
+
+[id 8562052] TRUE: Debt collection | PREDICTED: Credit reporting | product: Debt collection
+Hello Consumer Financial Protection Bureau The credit bureaus, Experian and XXXX, have been updating the last date of activity on the account and this is a violation and fraud. Can you please investigate this matter? 
+
+Thank You
+
+================ PAIR: Cards <-> Credit reporting  (108 misroutes) ================
+
+[id 8642420] TRUE: Credit reporting | PREDICTED: Cards | product: Credit reporting or other personal consumer reports
+Last year, I found XXXX fraud accounts in my credit report. They were all late and had outstanding balances, but I have never applied for these credit cards. I called these companies few times to inform them what is going on, but one of them said they can not proceed with my claim because they were " unable to verify my identity '', " everything is showing accurate '', and " I need to contact my credit bureaus in this case. '' I did contacted XXXX, XXXX, and Transunion, and they told me to submit FTC report which I did. I first submitted FTC report back in XXXX of 2023, and until now, when I submit FTC report, all the results are coming back with " these are accurate information. '' I even c
+
+[id 8155834] TRUE: Credit reporting | PREDICTED: Cards | product: Credit reporting or other personal consumer reports
+I HAVE NOTICED THAT THEIR ARE UNAUTHORIZED ACCOUNTS THAT WERE OPENED USING MY NAME AND HAS IMPACTED MY CREDIT SCORE. I AM A VICTIM OF IDENTITY THEFT. THESE ARE THE FOLLOWING ACCOUNTS : XXXX  XXXX XXXX OPENED XX/XX/XXXX XXXX XXXX  XXXX OPENED XX/XX/XXXX THESE ARE FRAUDULENT ACCOUNTS THIS FOLLOWING CARD IS WITH XXXX XXXX AND I TALKED TO THEM ON THE PHONE FOR HOURS AND MULTIPLE EMPLOYEES HUNG UP ON ME WITHOUT SOLVING. 
+
+XXXX XXXX XXXX XXXX XX/XX/XXXX I HAVE TOLD THE COMPANY THAT I USED THIS CARD TO MAKE RENT PAYMENTS BUT THE REST OF THE CHARGES WERE UNAUTHORIZED AND I HAD THE CARD STOLEN THE COMPANY DID NOT RESOLVE THE ISSUE AND NOW CONTINUES TO ADD LATE FEES TO MY REPORT AND ALSO COMPOUND INTE
+
+[id 7909292] TRUE: Credit reporting | PREDICTED: Cards | product: Credit reporting or other personal consumer reports
+BOA Credit card reported my account as delinquent to credit reporting agencies in XX/XX/XXXX : I have paid off the full balance every month ( with the few exception there were autopay glitches from their end ). There were never any balance owed. 
+
+XXXX of XXXX, there was a duplicate payment for the full balance ( they took a phone payment and autopay in the same month ). When I found out, I requested one of the payments be posted back to my bank account. So for the months of XXXX and XX/XX/XXXX, there was an overpayment ( credit ) on the account so there was no balance due and I could not pay anything to account. I was on autopay for these months. 
+
+The bank decided to credit me back for the
+
+[id 8473730] TRUE: Credit reporting | PREDICTED: Cards | product: Credit reporting or other personal consumer reports
+This creditor engaged in XXXX, deceptive, and unfair practices of the FDCPA which it prohibits. According to 15 USC 1666b it is a billing error I did not receive a statement 21 days before the late payment error. If finance charge included, there should be no late payments pursuant 15 USC 1605 ( a ) due to finance charge bring sum of all charges so I can not be penalized for something that is already paid in full.
+
+[id 7912880] TRUE: Credit reporting | PREDICTED: Cards | product: Credit reporting or other personal consumer reports
+I was a Target RedCard member since XX/XX/XXXX and always paid my bill on time, in excess of the minimum payment. In XX/XX/XXXX, RedCard returned my XX/XX/XXXX payment of {$26.00} and the reason given was " Payment Reversal - Backdate ''. A notification was mailed to my husbands new address. He is XXXX XXXX XXXX than me, and I received it way after. As a result, for six weeks I thought my RedCard account was paid in full. During this time, RedCard Services reported my account delinquent, reduced my credit limit from {$500.00} to {$200.00}, and sent notice to my husband 's new address. Based only on Target 's report, two more creditors reduced my credit limits, which in turn reduced my overal
+
+================ PAIR: Bank and transfers <-> Cards  (58 misroutes) ================
+
+[id 8111606] TRUE: Cards | PREDICTED: Bank and transfers | product: Prepaid card
+XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX Bank of America I am writing to file a formal complaint against Bank of America for continually denying my claims and withholding funds that I am owed. Over the past several months, I have been dealing with numerous issues related to my account and have not received adequate and appropriate resolution from your institution. 
+
+I am owed over {$30000.00} which has been wrongfully denied for several times. I have made repeated attempts to file a claim for the funds but each time my request has been unjustly denied without proper justification. 
+
+Furthermore, I recently discovered that I had attempted to file a 
+
+[id 7576105] TRUE: Bank and transfers | PREDICTED: Cards | product: Checking or savings account
+On XX/XX/2023 there was a charged on my bank of America business account for {$710.00}. I contacted Bank of America and let them know this charge was fraudulent my card were missing and the transaction was unauthorized. On XX/XX/2023 Bank of America sent a letter denying my claim. They have not provided any factual information showing the charge was valid ( because it was not valid ) they have not reached out for more information on the dispute they did not take into account my police report nor my federal trade commission report. Bank of America is attempting to hold me liable for a fraudulent transactions with no valid reason as to why.
+
+[id 8656840] TRUE: Cards | PREDICTED: Bank and transfers | product: Credit card
+On or around XX/XX/2023 i went to my XXXX XXXX XXXX XXXX  in XXXX XXXX  that ive been banking with for several years to deposit money. I had recently opened a new account with navy federal and due to there being no branches near me I had to resort to using a bank that was co-oped with them. which after discussing this matter with the bank teller i was informed that the only way to make this deposit would be through the atm using my navy federal debit card. I drove back around in a attempt to make a deposit at the atm. I was allowed to insert my navy federal debit card, pin, transaction type and was prompted to insert the money id like to deposit. After inserting the money a total of {$5000.0
+
+[id 8440158] TRUE: Cards | PREDICTED: Bank and transfers | product: Prepaid card
+There was an authorization hold placed on my car by a hotel a little over a week ago I was told in the past that, as soon as the hotel releases, the authorization hold that I receive my money back. I also have been given the option to submit a document from the hotel, stating that I am at a XXXX balance, and they can release the authorization hold. 
+Its been over a week. I provided them with all the documentation and they are refusing to let the hole go and they started making up stuff about the charges from this hotel. I already received a XXXX dollar refund because I was overcharged by XXXX bucks and I still have not gotten that money back in my account. That proves that they are intention
+
+[id 8073041] TRUE: Cards | PREDICTED: Bank and transfers | product: Credit card
+Every dispute since XXXX XX/XX/XXXX  that was won and closed in my favor never added a XXXX  dollar to my available spending credit. They say that it temporarily adds it once a dispute is made, which is incorrect Ive never received a temporary adjusted available credit amount, then they say the money is added to the available credit once the case is decided. Not once has my available credit changed once a case has been won in my favor. You can literally see Apple taking back their cash back amount of XXXX % of the transaction amount disputed but never add the actually won dispute money to my account : there is also instances where a dispute credit has been added and then it will say in my ap

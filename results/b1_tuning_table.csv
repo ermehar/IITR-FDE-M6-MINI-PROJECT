@@ -1,0 +1,6 @@
+run,change,accuracy,macro_f1
+b1_balanced_weights,{'class_weight': 'balanced'},0.838,0.7517
+b1_C_5_weaker_reg,{'C': 5.0},0.8688,0.7421
+b1_unigrams_only,{'ngram_max': 1},0.8635,0.7281
+c2_baseline,none (baseline),0.8608,0.6933
+b1_C_0.3_stronger_reg,{'C': 0.3},0.822,0.5708

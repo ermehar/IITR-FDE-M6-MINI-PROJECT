@@ -1,0 +1,8 @@
+threshold,eval40_sent_to_llm,eval40_hybrid_accuracy,eval40_hybrid_macro_f1,heldout_share_sent_to_llm,llm_calls_per_day_at_1000,heldout_classical_acc_on_kept
+0 (classical only),0,0.7,0.681,0.0,0,0.838
+0.4,7,0.675,0.65,0.146,146,0.887
+0.5,12,0.675,0.666,0.244,244,0.914
+0.6,17,0.65,0.651,0.352,352,0.944
+0.7,20,0.65,0.651,0.475,475,0.957
+0.8,24,0.65,0.651,0.628,628,0.966
+all (LLM only),40,0.625,0.626,1.0,1000,

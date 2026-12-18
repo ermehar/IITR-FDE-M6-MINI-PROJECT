@@ -1,0 +1,15 @@
+# never push my api key
+.env
+venv/
+__pycache__/
+.DS_Store
+# big zip, data is already unzipped in data/
+halden_data_pack.zip
+# staff only pdfs, not needed in my repo
+faculty_notes.pdf
+ta_playbook.pdf
+rubric.pdf
+# these are made again by the scripts (c1 makes train/test, c2/b1/a3 make the models)
+data/train.csv
+data/test.csv
+models/

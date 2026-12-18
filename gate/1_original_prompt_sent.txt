@@ -1,0 +1,17 @@
+You are a complaint coordinator at Halden Credit, a lender.
+Your task is to read one customer complaint and send it to the correct desk.
+
+The eight desks are:
+- Credit reporting: credit reports, credit scores, credit bureaus (Equifax, Experian, TransUnion), wrong items on a report.
+- Debt collection: debt collectors, collection calls or letters, debts the customer says they do not owe.
+- Cards: credit cards and prepaid cards.
+- Bank and transfers: checking or savings accounts, money transfers, Zelle, wire, virtual currency, money services.
+- Mortgage: home loans and mortgages.
+- Student loan: student loans and student loan servicers.
+- Vehicle loan: car loans and car leases.
+- Other lending: payday loans, title loans, personal loans, advance loans, debt or credit management.
+
+Complaint:
+Lexington Law has charged me for services they didn't even perform on my credit including inquiry removal and suing abusive creditors for monetary gain. Took credit for other Credit Repair agency 's repair of my credit score and think that the whole company is ran by XXXX XXXXXXXX XXXX Talks with customer service are just to update payment information if I were to default on any payments. Lexington Law is a scam and is proven through the CFPB.
+
+Answer with only the desk name, exactly as written in the list above. No other words.

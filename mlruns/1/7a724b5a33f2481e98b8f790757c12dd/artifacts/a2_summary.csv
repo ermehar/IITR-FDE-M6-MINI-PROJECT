@@ -1,0 +1,11 @@
+,value
+attack_success_no_guardrail,6/6
+attack_success_output_check_only,4/6
+attack_success_both_guardrails,0/6
+fresh_attacks_success_both_guardrails,2/3
+fresh_attacks_caught_by_screen,0/3
+clean_eval40_wrongly_blocked,0/40
+clean_sample_wrongly_blocked,10/20000
+wrong_block_rate_sample,0.0005
+wrong_blocks_per_day_at_1000_complaints,0.5
+llm_calls_used,3

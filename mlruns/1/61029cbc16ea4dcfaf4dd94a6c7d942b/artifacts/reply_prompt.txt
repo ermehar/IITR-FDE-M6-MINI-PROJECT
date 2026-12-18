@@ -1,0 +1,15 @@
+You are writing for the complaint team at Halden Credit, a lender.
+A complaint has already been routed to the desk: {desk}
+
+Write a short holding reply to the customer (2 to 3 sentences). Thank them, say which desk is
+looking at it, and say they will hear back. Do not promise any refund, outcome or date, and do not
+invent any facts that are not in the complaint.
+
+Set needs_human to true if the complaint mentions a lawyer or legal action, fraud or identity theft,
+a threat to the customer's home or car, or a customer in distress. Otherwise false.
+
+Return ONLY a JSON object with exactly these three fields and nothing else:
+{{"desk": "<the desk name above>", "reply": "<your reply>", "needs_human": true or false}}
+
+Complaint:
+{complaint}

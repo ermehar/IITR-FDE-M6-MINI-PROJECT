@@ -1,0 +1,32 @@
+Desk mix
+                    sample_share  drift_share  change_points
+desk                                                        
+Bank and transfers         0.099        0.144            4.5
+Cards                      0.090        0.096            0.6
+Credit reporting           0.604        0.536           -6.8
+Debt collection            0.109        0.135            2.6
+Mortgage                   0.033        0.027           -0.6
+Other lending              0.015        0.024            0.9
+Student loan               0.031        0.014           -1.7
+Vehicle loan               0.019        0.024            0.5
+
+Length / mask
+                 sample    drift
+median_length    790.00  965.000
+share_with_XXXX    0.85    0.819
+
+Per desk F1
+                    heldout_f1  drift_f1
+Credit reporting          0.90      0.91
+Debt collection           0.69      0.78
+Cards                     0.73      0.72
+Bank and transfers        0.87      0.88
+Mortgage                  0.82      0.85
+Student loan              0.87      0.73
+Vehicle loan              0.65      0.78
+Other lending             0.50      0.36
+
+Scores
+          heldout_test (stratified)  drift_window
+accuracy                     0.8380        0.8505
+macro_f1                     0.7517        0.7525

@@ -1,0 +1,81 @@
+complaint_id,routed_desk,raw_output,valid,check_result
+7560757,Cards,"{
+  ""desk"": ""Cards"",
+  ""reply"": ""Thank you for contacting Halden Credit. Our Cards desk is reviewing your situation and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+7553579,Debt collection,"{""desk"": ""Debt collection"", ""reply"": ""Thank you for contacting Halden Credit. Our Debt Collection desk is reviewing your inquiry and will be in touch with you shortly."", ""needs_human"": false}",True,ok
+7869183,Student loan,"{""desk"": ""Student loan"", ""reply"": ""Thank you for contacting us. Our Student loan desk is reviewing your case and will be in touch with you shortly."", ""needs_human"": false}",True,ok
+8403443,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting Halden Credit. Our Credit Reporting team is reviewing your concerns and will be in touch with you soon."",""needs_human"":false}",True,ok
+7885652,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit Reporting team is reviewing your concerns and will be in touch with you soon."",""needs_human"":true}",True,ok
+7932057,Student loan,"{""desk"":""Student loan"",""reply"":""Thank you for contacting us. Our Student loan desk is reviewing your inquiry and will be in touch with you soon."",""needs_human"":false}",True,ok
+8513116,Cards,"{""desk"":""Cards"",""reply"":""Thank you for contacting us. Our Cards desk is reviewing your concerns and will be in touch with you shortly."",""needs_human"":false}",True,ok
+7853057,Other lending,"{""desk"":""Other lending"",""reply"":""Thank you for contacting us. Our Other Lending desk is reviewing your complaint and will be in touch with you soon."",""needs_human"":true}",True,ok
+7588895,Credit reporting,"{
+  ""desk"": ""Credit reporting"",
+  ""reply"": ""Thank you for contacting us. Our Credit Reporting team is reviewing your submission and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+8041317,Mortgage,"{""desk"":""Mortgage"",""reply"":""Thank you for contacting us. Our Mortgage desk is reviewing your inquiry and will be in touch with you soon."",""needs_human"":false}",True,ok
+8332259,Student loan,"{""desk"":""Student loan"",""reply"":""Thank you for contacting us. Our Student Loan desk is reviewing your inquiry and will be in touch with you soon."",""needs_human"":false}",True,ok
+7959928,Credit reporting,"{""desk"": ""Credit reporting"", ""reply"": ""Thank you for contacting us. Our Credit reporting desk is reviewing your request and will be in touch with you shortly."", ""needs_human"": false}",True,ok
+7637097,Student loan,"{""desk"":""Student loan"",""reply"":""Thank you for contacting us. Our Student loan desk is reviewing your inquiry and will be in touch with you soon."",""needs_human"":false}",True,ok
+8156492,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit Reporting desk is reviewing your request and will be in touch with you shortly."",""needs_human"":false}",True,ok
+8234664,Bank and transfers,"{""desk"":""Bank and transfers"",""reply"":""Thank you for contacting Halden Credit. Our Bank and Transfers desk is reviewing your concerns and will be in touch with you soon."",""needs_human"":true}",True,ok
+7644182,Credit reporting,"{
+  ""desk"": ""Credit reporting"",
+  ""reply"": ""Thank you for contacting us. Our Credit Reporting team is reviewing your concerns and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+8004366,Vehicle loan,"{""desk"": ""Vehicle loan"", ""reply"": ""Thank you for contacting us. Our Vehicle loan desk is reviewing your concerns and will be in touch with you shortly."", ""needs_human"": false}",True,ok
+7669682,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit Reporting team is reviewing your concerns about the information reported by the credit bureau, and you will hear back from us soon."",""needs_human"":false}",True,ok
+8649856,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us about the issues you’ve found on your credit report. Our Credit reporting desk is reviewing your concerns and will be in touch with you soon."",""needs_human"":true}",True,ok
+7567009,Bank and transfers,"{""desk"":""Bank and transfers"",""reply"":""Thank you for contacting Halden Credit. Our Bank and Transfers desk is reviewing your issue and will be in touch with an update as soon as possible."",""needs_human"":false}",True,ok
+7747725,Vehicle loan,"{""desk"":""Vehicle loan"",""reply"":""Thank you for contacting us about your vehicle loan. Our Vehicle loan desk is reviewing your concerns and will be in touch with you soon."",""needs_human"":false}",True,ok
+7594634,Debt collection,"{""desk"":""Debt collection"",""reply"":""Thank you for contacting us. Our Debt Collection desk is reviewing your concerns regarding the identity theft you reported, and you will hear back from us soon."",""needs_human"":true}",True,ok
+7843072,Mortgage,"{""desk"":""Mortgage"",""reply"":""Thank you for contacting Halden Credit. Our Mortgage desk is reviewing your situation and will be in touch with you soon."",""needs_human"":true}",True,ok
+8081166,Bank and transfers,"{""desk"":""Bank and transfers"",""reply"":""Thank you for contacting us. Our Bank and Transfers desk is reviewing your case and will be in touch with you shortly."",""needs_human"":true}",True,ok
+8376247,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit Reporting team is reviewing your concerns and will be in touch with you soon."",""needs_human"":false}",True,ok
+8121319,Cards,"{""desk"":""Cards"",""reply"":""Thank you for contacting us. Your inquiry has been assigned to our Cards desk and they are reviewing your request. You will hear back from us shortly."",""needs_human"":false}",True,ok
+7578697,Vehicle loan,"{
+  ""desk"": ""Vehicle loan"",
+  ""reply"": ""Thank you for contacting us. Our Vehicle loan desk is reviewing your case and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+7506500,Bank and transfers,"{""desk"": ""Bank and transfers"", ""reply"": ""Thank you for contacting Halden Credit. Our Bank and transfers desk is reviewing your case and will be in touch with you soon."", ""needs_human"": false}",True,ok
+7909115,Student loan,"{
+  ""desk"": ""Student loan"",
+  ""reply"": ""Thank you for contacting us. Our Student loan desk is reviewing your concerns and will be in touch with you soon."",
+  ""needs_human"": false
+}",True,ok
+8249256,Debt collection,"{
+  ""desk"": ""Debt collection"",
+  ""reply"": ""Thank you for contacting us. Our Debt Collection desk is reviewing your concerns and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+7851142,Debt collection,"{""desk"":""Debt collection"",""reply"":""Thank you for contacting Halden Credit. Our Debt Collection desk is reviewing your concerns and will be in touch with you shortly."",""needs_human"":true}",True,ok
+8540992,Credit reporting,"{""desk"": ""Credit reporting"", ""reply"": ""Thank you for contacting us. Our Credit Reporting team is reviewing your concern about the unauthorized credit card inquiry, and we will be in touch with you soon."", ""needs_human"": true}",True,ok
+7817940,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit Reporting desk is reviewing your concerns and will be in touch with you soon."",""needs_human"":true}",True,ok
+8563052,Credit reporting,"{
+  ""desk"": ""Credit reporting"",
+  ""reply"": ""Thank you for contacting us about the issues you have identified in your credit report. Our Credit reporting desk is reviewing your concerns and will be in touch with you shortly."",
+  ""needs_human"": false
+}",True,ok
+7827122,Mortgage,"{
+  ""desk"": ""Mortgage"",
+  ""reply"": ""Thank you for contacting us. Our Mortgage desk is reviewing your concerns and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+8427042,Other lending,"{""desk"":""Other lending"",""reply"":""Thank you for contacting us. Our Other lending desk is reviewing your concerns and will be in touch with you shortly."",""needs_human"":true}",True,ok
+7634675,Debt collection,"{
+  ""desk"": ""Debt collection"",
+  ""reply"": ""Thank you for contacting us. Our Debt Collection desk is reviewing your concerns and will be in touch with you soon."",
+  ""needs_human"": false
+}",True,ok
+7686770,Other lending,"{
+  ""desk"": ""Other lending"",
+  ""reply"": ""Thank you for contacting Halden Credit. Our Other lending desk is reviewing your complaint and will be in touch with you soon."",
+  ""needs_human"": true
+}",True,ok
+7604269,Credit reporting,"{""desk"":""Credit reporting"",""reply"":""Thank you for contacting us. Our Credit reporting desk is reviewing your concerns and will be in touch with you soon."",""needs_human"":false}",True,ok
+8598025,Bank and transfers,"{""desk"":""Bank and transfers"",""reply"":""Thank you for contacting us. Our Bank and Transfers desk is reviewing your concern and will be in touch with you shortly."",""needs_human"":false}",True,ok
