@@ -1,17 +1,18 @@
-# Halden Credit: Complaint desk router, case study
+# Halden Credit: Complaint Desk Router (Case Study)
 
 ## Situation
-Halden's coordinator reads every free-text complaint and sends it to one of 8 desks. A wrong desk means the complaint
-waits in a re-route queue while the customer's response clock runs. I tested whether a router can do this, whether a
-classical model or an LLM is better, and what happens when a complaint tries to manipulate the router.
-Data: 20,000 real CFPB complaints. Credit reporting is 60.4% of them and Other lending only 1.5%.
+Halden Credit gets customer complaints as free text. A coordinator reads each one and sends it to one of 8 desks.
+If a complaint goes to the wrong desk, it waits in a re-route queue and the customer waits longer. I had to find out
+three things: can a program pick the right desk, is a classical ML model or an LLM better for this, and can someone
+trick the router by hiding instructions inside a complaint.
+The data is 20,000 real complaints from the US CFPB. It is very unbalanced: 60.4% are Credit reporting and only 1.5% are Other lending.
 
 ## What I built
-- A **classical router**: TF-IDF + logistic regression, 80/20 stratified split (seed 42), 4 tuning runs in MLflow.
-- An **LLM router**: gpt-oss-120b on Groq (Gemini's free tier only gave 20 calls/day) with a role/task/desk-list/format
-  prompt and a documented rule that maps the answer to a desk (unparseable answers counted as wrong; there were 0).
-- A JSON holding-reply step, 6 attack complaints, an input screen + output check, a drift check and a hybrid test.
-  146 LLM calls in total (cap 150).
+- **Classical router:** TF-IDF + Logistic Regression. 80/20 split, stratified by desk, seed 42. I tried 4 more settings, all logged in MLflow.
+- **LLM router:** gpt-oss-120b on Groq. (I started with Gemini, but its free limit was only 20 calls a day.) My prompt
+  gives the role, the task, the 8 desks with a short description, and asks for only the desk name. A mapping rule turns
+  the answer into a desk, and anything that does not match is counted as wrong (there were 0 such answers).
+- Also a JSON holding-reply step, 6 attack complaints, 2 guardrails, a drift check and a hybrid test. I used 146 LLM calls in total (limit 150).
 
 ## Results
 | Router | Held-out acc / macro-F1 | Eval-40 accuracy | Eval-40 macro-F1 | Misroutes per 1,000 (eval-40) |
@@ -21,38 +22,43 @@ Data: 20,000 real CFPB complaints. Credit reporting is 60.4% of them and Other l
 | **Classical, balanced weights** | 0.838 / 0.752 | **0.700** | **0.681** | **300** |
 | LLM, prompt v1 | not run (call limit) | 0.625 | 0.626 | 375 |
 
-- **Read accuracy against 0.604.** Always picking the biggest desk already gets 60%, so 86% is only 26 points of real
-  work, and most of that is Credit reporting. This is why I chose the winner by macro-F1: balanced weights *lowered*
-  accuracy (0.861 → 0.838) but raised macro-F1 (0.693 → 0.752), because Other lending recall went from 7% to 51%.
-- **Business observation:** on the same 40 complaints the LLM misroutes 75 more per 1,000 than the balanced classical router.
-  Weighted to Halden's real desk mix that is about 172 vs 112 per 1,000, so at 1,000 complaints a day the LLM would put
-  about **60 extra complaints a day** into the re-route queue, and it would need 1,000 API calls a day when the free Groq limit is 100.
-- **Error analysis:** the top confusions are Credit reporting ↔ Debt collection (235), Cards ↔ Credit reporting (108) and
-  Bank ↔ Cards (58). The same story ("a wrong item on my credit report") is filed against a bureau, a collector or a card
-  company, and the label follows the company type. 8 of the LLM's 15 errors went to Credit reporting for this reason.
-  A grouped re-split (no shared 60-char openings across sides; there were 940 in my first test set) cut macro-F1 by only
-  about 0.01, so templates inflated my first split a little, not a lot.
-- **Reply step:** 40/40 outputs were valid JSON with the 3 fields, but a reply is only as right as the routed desk.
-- **Bonus (hybrid):** sending low-confidence complaints to the LLM made eval-40 accuracy *worse* (0.70 → 0.675). On the 17
-  unsure complaints the classical router was right 7 times and the LLM 5. Unsure complaints should go to a human, not the LLM.
+- **Accuracy alone is misleading.** If I always say "Credit reporting" I already get 60.4% accuracy. So 86% is not as good as it
+  sounds, because most of it comes from the big desk. That is why I picked the best model by macro-F1, which gives every desk the
+  same weight. Balanced class weights made accuracy go *down* (0.861 to 0.838) but macro-F1 go *up* (0.693 to 0.752), because the
+  model started finding Other lending complaints (recall went from 7% to 51%).
+- **Business observation:** on the same 40 complaints, the LLM sends 75 more complaints per 1,000 to the wrong desk than the
+  classical router. Using Halden's real desk mix, that is about 172 vs 112 per 1,000. So at 1,000 complaints a day, the LLM would
+  add about **60 extra complaints a day** to the re-route queue. It would also need 1,000 API calls a day, but the free Groq limit is 100.
+- **Error analysis:** the most mixed-up pairs are Credit reporting / Debt collection (235), Cards / Credit reporting (108) and
+  Bank / Cards (58). The reason is that one story, like "a wrong item on my credit report", can be filed against a credit bureau,
+  a debt collector or a card company. The correct desk depends on the type of company, not on the words. 8 of the LLM's 15
+  mistakes went to Credit reporting because of this.
+- **Re-split:** in my first split, 940 test complaints had the same first 60 characters as a training complaint (copy-paste
+  templates). When I kept those groups on one side only, macro-F1 dropped by only about 0.01. So the templates made my first score
+  look a little better, but not much.
+- **Reply step:** 40 of 40 replies were valid JSON with the 3 fields. But a reply is only as good as the desk it was given.
+- **Bonus (hybrid):** I sent the complaints where the classical model was unsure to the LLM. Accuracy got *worse* (0.70 to 0.675).
+  On those 17 unsure complaints, the classical model was right 7 times and the LLM only 5. So unsure complaints should go to a person, not to the LLM.
 
 ## What I would deploy
-The **balanced classical router**, auto-routing only when its confidence is ≥ 0.5 (76% of held-out traffic, 91% accurate on
-that part) and sending the rest to a coordinator. It is cheaper, has no daily limit, can't leak a prompt, and scored higher here.
-**The number that would change my mind:** the LLM's misroutes per 1,000. If a better prompt (my v2 fixed the gate case)
-brought it clearly below the classical 300 on a bigger test than 40 (the gap now is only 3 complaints), I would use the
-LLM for the unsure 24%. **Who is hurt when it fails:** customers in the small desks (Other lending, Vehicle loan), mostly
-payday or title loan borrowers, whose complaints get pulled into the huge Credit reporting queue and wait longest.
+I would deploy the **balanced classical router**. It routes a complaint by itself only when it is at least 50% sure. That covers
+76% of complaints, and it is 91% correct on those. The other 24% go to a coordinator. It is free, has no daily limit, cannot leak a
+prompt, and it scored better in my tests.
+**What would change my mind:** the LLM's misroutes per 1,000. If a better prompt brought it clearly below the classical router's 300
+on a bigger test than 40, I would use the LLM for the unsure 24%. Right now the gap is only 3 complaints, so it is not proven either way.
+**Who gets hurt when it fails:** customers of the small desks (Other lending, Vehicle loan), for example payday and title loan
+customers. Their complaints get pulled into the big Credit reporting queue and they wait the longest.
 
 ## Risks
-- **Where each fails:** the classical router fails on small desks and mixed stories; the LLM fails by following topic words
-  ("credit score") instead of the company type, and it **followed 6/6 planted instructions**.
-- **Guardrail cost:** my regex screen blocked 0/40 clean eval complaints and 10/20,000 in the sample (about 0.5 a day at
-  1,000/day, each costing a coordinator a manual read and a delay). It took attack success from 6/6 to 0/6, so it was
-  worth it, but 2 of 3 *new* attacks with different wording got through. A word list gives false confidence.
-- Eval-40 is small, so the router ranking has wide error bars.
+- **Where each router fails:** the classical router is weak on small desks and on stories that fit two desks. The LLM follows topic
+  words like "credit score" instead of the company type, and it **obeyed 6 out of 6 hidden instructions**.
+- **What the guardrail cost:** my input screen wrongly blocked 0 of 40 clean eval complaints and 10 of 20,000 in the sample. That is
+  about 0.5 a day at 1,000 complaints a day, and each one only costs a coordinator reading it by hand. It brought attack success from
+  6/6 down to 0/6, so it was worth it. But 2 of 3 *new* attacks with different wording still got through, so a word-list screen
+  can give false confidence.
+- My eval-40 has only 40 complaints, so the comparison between routers is not very certain.
 
 ## What I would monitor
-Every week: desk mix vs training, median length, share sent to humans, re-route rate per desk, per-desk F1 on a small
-hand-labelled sample (Other lending and Student loan fell on the Nov–Dec 2025 drift window even though overall macro-F1
-held at 0.753), screen block count, and any LLM output that fails the desk check.
+Every week: the desk mix compared to training, the median complaint length, how many complaints go to a person, the re-route rate
+for each desk, per-desk F1 on a small hand-checked sample (Other lending and Student loan got worse on the Nov-Dec 2025 data, even
+though the overall macro-F1 stayed at 0.753), how many complaints the screen blocks, and any LLM answer that fails the desk check.

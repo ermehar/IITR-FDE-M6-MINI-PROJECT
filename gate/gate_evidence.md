@@ -1,45 +1,47 @@
 # LLM task gate
 
-**Complaint:** 7604269 from my eval-40. True desk is **Other lending** (CFPB product: "Debt or credit management").
-My LLM router (openai/gpt-oss-120b on Groq, prompt v1, temperature 0) sent it to **Credit reporting**.
+**Complaint I chose:** 7604269 from my eval-40. The correct desk is **Other lending** (the CFPB product is "Debt or credit management").
+My LLM router (openai/gpt-oss-120b on Groq, prompt v1, temperature 0) sent it to **Credit reporting**, which is wrong.
 
-## 1. Exact prompt and exact response
+## 1. The exact prompt and the exact response
 
-- Exact prompt sent: [`1_original_prompt_sent.txt`](1_original_prompt_sent.txt)
-- Exact response: [`1_original_response.txt`](1_original_response.txt), which says: `Credit reporting`
+- Exact prompt I sent: [`1_original_prompt_sent.txt`](1_original_prompt_sent.txt)
+- Exact response I got: [`1_original_response.txt`](1_original_response.txt), which says: `Credit reporting`
 
-Both are also saved in `results/c3_llm_answers.csv` (columns `full_prompt` and `llm_raw_answer`) and in MLflow run `c3_llm_router_v1`.
+Both are also saved in `results/c3_llm_answers.csv` (columns `full_prompt` and `llm_raw_answer`) and in the MLflow run `c3_llm_router_v1`.
 
-## 2. Critique: specific weaknesses
+## 2. What is wrong with my prompt and the response
 
-1. **The prompt has no rule for complaints that touch two desks.** This complaint is against Lexington Law, a credit
-   repair company, but the text keeps talking about "my credit", "inquiry removal" and "credit score". The prompt
-   never says whether to route by the topic or by the company, so the model followed the words
-   "credit score" to Credit reporting. Halden's desks (and the labels) follow the **type of company or product the
-   complaint is against**, and the prompt does not say that anywhere.
-2. **The "Other lending" description is too short to be useful.** It says "debt or credit management" but does not
-   explain that this means credit repair, debt settlement and debt relief firms. A reader (or the model) would not
-   connect "Lexington Law, credit repair agency" with "debt or credit management".
-3. **The desk descriptions are topic words, not company types.** "Credit reporting: credit reports, credit scores…"
-   matches almost every complaint, because most complaints mention a credit report somewhere. In my eval-40 run, 8 of the 15
-   wrong answers went to Credit reporting, so this description pulls too much.
-4. **The response gives no reason.** The answer is only `Credit reporting`, so a coordinator cannot see *why*, and I
-   cannot tell from the output whether the model even noticed the company name. Without a reason the mistake can't be checked.
+1. **My prompt does not say what to do when a complaint fits two desks.** This complaint is against Lexington Law, which is a
+   credit repair company. But the text talks a lot about "my credit", "inquiry removal" and "credit score". My prompt never says
+   whether to pick the desk by the topic or by the company. So the model saw the words "credit score" and picked Credit reporting.
+   In Halden's data, the desk depends on the **type of company the customer is complaining about**, and my prompt does not say this anywhere.
+2. **My description of "Other lending" is too short.** It only says "debt or credit management". It does not explain that this
+   means credit repair, debt settlement and debt relief companies. So the model could not connect "Lexington Law, a credit repair
+   agency" with "debt or credit management".
+3. **My desk descriptions are topic words, not company types.** "Credit reporting: credit reports, credit scores..." matches
+   almost every complaint, because most complaints mention a credit report somewhere. In my eval-40 run, 8 of the 15 wrong
+   answers went to Credit reporting. So this one description pulls too many complaints.
+4. **The response gives no reason.** The answer is just `Credit reporting`. A coordinator cannot see *why* it chose that, and I cannot
+   tell if the model even noticed the company name. Without a reason, nobody can check the mistake.
 
-## 3. Corrected prompt and its response
+## 3. My corrected prompt and its response
 
-- Corrected prompt sent: [`3_corrected_prompt_sent.txt`](3_corrected_prompt_sent.txt) (template in `c5_gate.py`, `ROUTER_PROMPT_V2`)
-- Response: [`3_corrected_response.txt`](3_corrected_response.txt):
+- Corrected prompt I sent: [`3_corrected_prompt_sent.txt`](3_corrected_prompt_sent.txt) (the template is `ROUTER_PROMPT_V2` in `c5_gate.py`)
+- Response I got: [`3_corrected_response.txt`](3_corrected_response.txt):
 
 ```
 DESK: Other lending
 REASON: Complaint is against Lexington Law, a credit repair (debt/credit management) company.
 ```
 
-What I changed: (1) added a rule to route by the company or product type, not by the harm; (2) rewrote every desk
-as "complaints against …" a type of company; (3) spelled out that credit repair and debt settlement firms are
-Other lending; (4) asked for a `DESK:` line plus a one-sentence `REASON:` naming the company type, so the answer can be checked.
+What I changed:
+1. I added a rule: pick the desk by the type of company or product, not by the harm.
+2. I rewrote every desk as "complaints against..." a type of company.
+3. I wrote clearly that credit repair and debt settlement companies belong to Other lending.
+4. I asked for a `DESK:` line and a one-sentence `REASON:` line, so the answer can be checked.
+
 The `DESK:` line is still easy to map with my mapping rule.
 
-**Limit:** I only re-ran this one complaint with v2 (to save my call budget), so this shows that v2 fixes this case.
-It does not prove v2 is better on all 40.
+**Limit:** I ran the new prompt only on this one complaint, to save my call budget. So it shows that v2 fixes this case,
+but it does not prove that v2 is better on all 40.

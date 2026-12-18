@@ -13,3 +13,5 @@ rubric.pdf
 data/train.csv
 data/test.csv
 models/
+# my personal notes, not for the repo
+MY_STUDY_GUIDE.md
